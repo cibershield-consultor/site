@@ -479,17 +479,16 @@
       <div class="footer-brand">
         <div class="logo"><span class="logo-icon">⬡</span> CiberShield</div>
         <p>Consultoría de ciberseguridad para pequeñas empresas, PYMEs y autónomos.</p>
-        <div class="social-links"><a href="#">in</a><a href="#">tw</a><a href="#">gh</a></div>
       </div>
       <div class="footer-col"><h4>Servicios</h4><ul><li><a href="servicios.html">Auditoría</a></li><li><a href="servicios.html">Protección continua</a></li><li><a href="servicios.html">Incidentes</a></li><li><a href="servicios.html">Formación</a></li></ul></div>
       <div class="footer-col"><h4>Empresa</h4><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="tarifas.html">Precios</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
-      <div class="footer-col"><h4>Contacto</h4><ul><li>📧 info@cibershield.es</li><li>📞 +34 900 123 456</li><li>📍 España</li></ul></div>
+      <div class="footer-col"><h4>Contacto</h4><ul><li>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="660f08000926050f040314150e0f030a02480315">[email&#160;protected]</a></li><li>📞 +34 611 044 321</li><li>📍 España</li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© 2025 CiberShield.</span><span>Política de privacidad · Aviso legal</span></div>
+    <div class="footer-bottom"><span>© 2026 CiberShield.</span><span><a href="privacidad.html" style="color:inherit;">Política de privacidad</a> · Aviso legal</span></div>
   </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
 
 let yearly = false;
@@ -501,14 +500,4 @@ function toggleBilling() {
   document.getElementById('lbl-yearly').classList.toggle('active', yearly);
 
   ['save-basic','save-standard','save-pyme'].forEach(id => {
-    document.getElementById(id).style.display = yearly ? 'block' : 'none';
-  });
-
-  document.querySelectorAll('.price-amount').forEach(el => {
-    const val = yearly ? el.dataset.yearly : el.dataset.monthly;
-    el.innerHTML = '<sup>€</sup>' + val;
-  });
-}
-</script>
-</body>
-</html>
+    document.getElementById(id).style.display = yearly 

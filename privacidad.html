@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Política de Privacidad | CiberShield</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    .legal-body {
+      padding: 80px 0 100px;
+    }
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .legal-nav {
+      position: sticky;
+      top: 100px;
+    }
+    .legal-nav h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .legal-nav ul { display: flex; flex-direction: column; gap: 4px; }
+    .legal-nav a {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      display: block;
+      transition: all 0.2s;
+      border-left: 2px solid transparent;
+    }
+    .legal-nav a:hover {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-glow);
+    }
+    .legal-content h2 {
+      font-size: 1.5rem;
+      margin: 48px 0 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .legal-content h2:first-child {
+      margin-top: 0;
+      border-top: none;
+      padding-top: 0;
+    }
+    .legal-content h3 {
+      font-size: 1.05rem;
+      margin: 24px 0 8px;
+      color: var(--accent);
+    }
+    .legal-content p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .legal-content ul {
+      list-style: disc;
+      padding-left: 24px;
+      margin-bottom: 14px;
+    }
+    .legal-content li {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+    .legal-content strong { color: var(--text); }
+    .legal-content a { color: var(--accent); }
+    .legal-meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .legal-meta-item span { font-size: 0.75rem; color: var(--text-muted); display: block; }
+    .legal-meta-item strong { font-size: 0.88rem; }
+    @media (max-width: 800px) {
+      .legal-layout { grid-template-columns: 1fr; }
+      .legal-nav { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">⬡</span> CiberShield</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html" class="btn-nav">Contactar</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Inicio</a><a href="servicios.html">Servicios</a>
+    <a href="tarifas.html">Tarifas</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contactar</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-label">Legal</div>
+  <h1>Política de <span class="highlight">Privacidad</span></h1>
+  <p>Información sobre cómo tratamos tus datos personales en cumplimiento del RGPD.</p>
+</div>
+
+<section class="legal-body">
+  <div class="container">
+    <div class="legal-layout">
+
+      <!-- ÍNDICE -->
+      <aside class="legal-nav">
+        <h4>Índice</h4>
+        <ul>
+          <li><a href="#responsable">1. Responsable del tratamiento</a></li>
+          <li><a href="#datos">2. Datos que recogemos</a></li>
+          <li><a href="#finalidad">3. Finalidad del tratamiento</a></li>
+          <li><a href="#legitimacion">4. Legitimación</a></li>
+          <li><a href="#conservacion">5. Conservación</a></li>
+          <li><a href="#destinatarios">6. Destinatarios</a></li>
+          <li><a href="#derechos">7. Tus derechos</a></li>
+          <li><a href="#cookies">8. Cookies</a></li>
+          <li><a href="#menores">9. Menores de edad</a></li>
+          <li><a href="#cambios">10. Cambios en la política</a></li>
+          <li><a href="#contacto">11. Contacto</a></li>
+        </ul>
+      </aside>
+
+      <!-- CONTENIDO -->
+      <div class="legal-content">
+
+        <div class="legal-meta">
+          <div class="legal-meta-item">
+            <span>Última actualización</span>
+            <strong>Enero 2026</strong>
+          </div>
+          <div class="legal-meta-item">
+            <span>Versión</span>
+            <strong>1.0</strong>
+          </div>
+          <div class="legal-meta-item">
+            <span>Normativa aplicable</span>
+            <strong>RGPD (UE) 2016/679 · LOPDGDD</strong>
+          </div>
+        </div>
+
+        <p>En <strong>CiberShield</strong> nos tomamos muy en serio la privacidad de tus datos. Esta política explica de forma clara y transparente qué información recogemos, para qué la usamos y cuáles son tus derechos como usuario. Te rogamos que la leas con atención antes de facilitarnos tus datos personales.</p>
+
+        <!-- 1 -->
+        <h2 id="responsable">1. Responsable del tratamiento</h2>
+        <p>El responsable del tratamiento de tus datos personales es:</p>
+        <ul>
+          <li><strong>Nombre:</strong> Biel Gómez (CiberShield)</li>
+          <li><strong>Actividad:</strong> Consultoría de ciberseguridad</li>
+          <li><strong>Email de contacto:</strong> <a href="mailto:info@cibershield.es">info@cibershield.es</a></li>
+          <li><strong>Teléfono:</strong> +34 611 044 321</li>
+          <li><strong>Ámbito territorial:</strong> España</li>
+        </ul>
+
+        <!-- 2 -->
+        <h2 id="datos">2. Datos que recogemos</h2>
+        <p>Podemos recoger los siguientes tipos de datos personales:</p>
+
+        <h3>A través del formulario de contacto</h3>
+        <ul>
+          <li>Nombre y apellidos</li>
+          <li>Dirección de correo electrónico</li>
+          <li>Número de teléfono (opcional)</li>
+          <li>Nombre de la empresa (opcional)</li>
+          <li>Tipo de servicio solicitado</li>
+          <li>Contenido del mensaje</li>
+        </ul>
+
+        <h3>Datos de navegación</h3>
+        <ul>
+          <li>Dirección IP</li>
+          <li>Tipo de navegador y sistema operativo</li>
+          <li>Páginas visitadas y tiempo de permanencia</li>
+          <li>Origen del tráfico (referrer)</li>
+        </ul>
+        <p>Los datos de navegación se recogen de forma agregada y no permiten identificar a usuarios concretos.</p>
+
+        <!-- 3 -->
+        <h2 id="finalidad">3. Finalidad del tratamiento</h2>
+        <p>Tratamos tus datos personales para las siguientes finalidades:</p>
+        <ul>
+          <li><strong>Gestión de consultas:</strong> Atender y responder las solicitudes de información y contacto que nos remitas a través del formulario web o por email.</li>
+          <li><strong>Prestación de servicios:</strong> Gestionar la relación contractual derivada de la contratación de nuestros servicios de ciberseguridad.</li>
+          <li><strong>Comunicaciones comerciales:</strong> Enviarte información sobre nuestros servicios, novedades y contenido de interés, siempre que hayas prestado tu consentimiento expreso para ello. Puedes revocar este consentimiento en cualquier momento.</li>
+          <li><strong>Mejora del sitio web:</strong> Analizar el uso de nuestra web para mejorar la experiencia del usuario.</li>
+          <li><strong>Cumplimiento legal:</strong> Cumplir con las obligaciones legales y regulatorias que nos sean de aplicación.</li>
+        </ul>
+
+        <!-- 4 -->
+        <h2 id="legitimacion">4. Legitimación del tratamiento</h2>
+        <p>La base legal para el tratamiento de tus datos es:</p>
+        <ul>
+          <li><strong>Tu consentimiento</strong> (art. 6.1.a RGPD): para el envío de comunicaciones comerciales y para el tratamiento de datos a través del formulario de contacto. Puedes retirar tu consentimiento en cualquier momento sin que ello afecte a la licitud del tratamiento previo.</li>
+          <li><strong>Ejecución de un contrato</strong> (art. 6.1.b RGPD): cuando los datos son necesarios para la prestación de los servicios contratados.</li>
+          <li><strong>Interés legítimo</strong> (art. 6.1.f RGPD): para el análisis estadístico del uso de la web y la mejora de nuestros servicios.</li>
+          <li><strong>Cumplimiento de obligaciones legales</strong> (art. 6.1.c RGPD): cuando sea necesario para cumplir con la normativa aplicable.</li>
+        </ul>
+
+        <!-- 5 -->
+        <h2 id="conservacion">5. Plazo de conservación</h2>
+        <p>Conservaremos tus datos personales durante el tiempo necesario para cumplir con la finalidad para la que fueron recogidos:</p>
+        <ul>
+          <li><strong>Consultas de contacto:</strong> 1 año desde la última comunicación, salvo que se inicie una relación contractual.</li>
+          <li><strong>Datos contractuales:</strong> Durante la vigencia del contrato y, posteriormente, durante los plazos legales establecidos (generalmente 5 años en materia mercantil y fiscal).</li>
+          <li><strong>Comunicaciones comerciales:</strong> Hasta que retires tu consentimiento.</li>
+          <li><strong>Datos de navegación:</strong> Máximo 26 meses.</li>
+        </ul>
+        <p>Transcurridos estos plazos, los datos serán eliminados de forma segura o anonimizados.</p>
+
+        <!-- 6 -->
+        <h2 id="destinatarios">6. Destinatarios de los datos</h2>
+        <p>No cedemos tus datos personales a terceros, salvo en los siguientes supuestos:</p>
+        <ul>
+          <li><strong>Proveedores de servicios tecnológicos:</strong> Utilizamos servicios de terceros para el funcionamiento de la web y la gestión del correo electrónico (p. ej. Formspree para el procesamiento del formulario de contacto), quienes actúan como encargados del tratamiento bajo las condiciones del art. 28 RGPD.</li>
+          <li><strong>Obligación legal:</strong> Cuando sea requerido por autoridades competentes (fuerzas de seguridad, administración tributaria, etc.) en virtud de obligación legal.</li>
+        </ul>
+        <p>No realizamos transferencias internacionales de datos fuera del Espacio Económico Europeo salvo que los proveedores de servicios cuenten con las garantías adecuadas exigidas por el RGPD.</p>
+
+        <!-- 7 -->
+        <h2 id="derechos">7. Tus derechos</h2>
+        <p>Como interesado, tienes los siguientes derechos en relación con tus datos personales:</p>
+        <ul>
+          <li><strong>Acceso:</strong> Obtener confirmación sobre si tratamos tus datos y acceder a los mismos.</li>
+          <li><strong>Rectificación:</strong> Solicitar la corrección de datos inexactos o incompletos.</li>
+          <li><strong>Supresión:</strong> Solicitar la eliminación de tus datos cuando, entre otros motivos, ya no sean necesarios para la finalidad para la que fueron recogidos.</li>
+          <li><strong>Oposición:</strong> Oponerte al tratamiento de tus datos en determinadas circunstancias.</li>
+          <li><strong>Limitación:</strong> Solicitar la limitación del tratamiento en ciertos supuestos.</li>
+          <li><strong>Portabilidad:</strong> Recibir tus datos en un formato estructurado y de uso común, y transmitirlos a otro responsable.</li>
+          <li><strong>Retirada del consentimiento:</strong> Retirar el consentimiento prestado en cualquier momento, sin que ello afecte a la licitud del tratamiento previo.</li>
+        </ul>
+        <p>Para ejercer tus derechos, puedes dirigirte a nosotros mediante email a <a href="mailto:info@cibershield.es">info@cibershield.es</a>, indicando en el asunto "Ejercicio de derechos RGPD" y adjuntando una copia de tu documento de identidad.</p>
+        <p>Asimismo, tienes derecho a presentar una reclamación ante la <strong>Agencia Española de Protección de Datos (AEPD)</strong> si consideras que el tratamiento de tus datos no es conforme a la normativa vigente. Más información en <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
+
+        <!-- 8 -->
+        <h2 id="cookies">8. Cookies</h2>
+        <p>Nuestro sitio web puede utilizar cookies técnicas necesarias para el correcto funcionamiento de la web. Estas cookies no requieren consentimiento del usuario ya que son imprescindibles para la prestación del servicio.</p>
+        <p>En caso de que utilizáramos cookies analíticas o de terceros, te lo comunicaríamos previamente mediante el correspondiente aviso de cookies, solicitando tu consentimiento donde sea exigible.</p>
+        <p>Puedes configurar tu navegador para rechazar o eliminar las cookies. Ten en cuenta que deshabilitar ciertas cookies puede afectar al funcionamiento del sitio web.</p>
+
+        <!-- 9 -->
+        <h2 id="menores">9. Menores de edad</h2>
+        <p>Nuestros servicios están dirigidos exclusivamente a personas mayores de 18 años o a empresas y profesionales. No recogemos datos de menores de edad de forma consciente. Si tienes conocimiento de que un menor ha facilitado datos personales a través de nuestros canales, te rogamos que nos lo comuniques a <a href="mailto:info@cibershield.es">info@cibershield.es</a> para proceder a su eliminación.</p>
+
+        <!-- 10 -->
+        <h2 id="cambios">10. Cambios en esta política</h2>
+        <p>Podemos actualizar esta Política de Privacidad ocasionalmente para reflejar cambios en nuestras prácticas o en la normativa aplicable. Te notificaremos cualquier cambio significativo publicando la nueva versión en esta página con la fecha de actualización. Te recomendamos revisar esta política periódicamente.</p>
+        <p>La continuación en el uso de nuestros servicios tras la publicación de cambios implica la aceptación de la política actualizada.</p>
+
+        <!-- 11 -->
+        <h2 id="contacto">11. Contacto</h2>
+        <p>Si tienes cualquier duda, consulta o sugerencia sobre esta Política de Privacidad o sobre el tratamiento de tus datos personales, puedes contactarnos por cualquiera de estos medios:</p>
+        <ul>
+          <li>📧 <a href="mailto:info@cibershield.es">info@cibershield.es</a></li>
+          <li>📞 +34 611 044 321</li>
+        </ul>
+        <p>Nos comprometemos a responder a tu solicitud en el plazo máximo de 30 días desde su recepción.</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">⬡</span> CiberShield</div>
+        <p>Consultoría de ciberseguridad para pequeñas empresas, PYMEs y autónomos.</p>
+      </div>
+      <div class="footer-col"><h4>Servicios</h4><ul><li><a href="servicios.html">Auditoría</a></li><li><a href="servicios.html">Protección continua</a></li><li><a href="servicios.html">Incidentes</a></li><li><a href="servicios.html">Formación</a></li></ul></div>
+      <div class="footer-col"><h4>Empresa</h4><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="tarifas.html">Precios</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer-col"><h4>Contacto</h4><ul><li>📧 info@cibershield.es</li><li>📞 +34 611 044 321</li><li>📍 España</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CiberShield.</span>
+      <span><a href="privacidad.html" style="color:inherit;">Política de privacidad</a> · Aviso legal</span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+</script>
+</body>
+</html>
