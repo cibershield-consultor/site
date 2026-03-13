@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto | CiberShield</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    .contact-section {
+      padding: 80px 0 100px;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info > p { color: var(--text-muted); margin-bottom: 40px; font-size: 0.95rem; line-height: 1.7; }
+
+    .contact-method {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all 0.2s;
+    }
+    .contact-method:hover { border-color: rgba(0,200,255,0.3); }
+    .contact-method-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .contact-method-text strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .contact-method-text span { color: var(--text-muted); font-size: 0.85rem; }
+    .contact-method-text a { color: var(--accent); }
+
+    .response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,160,0.1);
+      border: 1px solid rgba(0,229,160,0.25);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-top: 28px;
+    }
+    .response-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 40px;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .form-subtitle { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 32px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,200,255,0.1);
+    }
+    .form-group select option { background: var(--bg); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-dim); }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .checkbox-group label a { color: var(--accent); }
+
+    .form-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.02em;
+    }
+    .form-btn:hover {
+      background: white;
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0,200,255,0.4);
+    }
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 12px;
+    }
+
+    /* SUCCESS */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .form-success.show { display: block; }
+    .success-icon { font-size: 4rem; margin-bottom: 16px; }
+    .form-success h3 { margin-bottom: 8px; }
+    .form-success p { color: var(--text-muted); }
+
+    /* MAP / CONTACT EXTRA */
+    .contact-extra { padding: 0 0 80px; }
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .extra-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .extra-icon { font-size: 2.5rem; margin-bottom: 14px; display: block; }
+    .extra-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .extra-card p { color: var(--text-muted); font-size: 0.85rem; }
+    .extra-card a { color: var(--accent); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .extra-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">⬡</span> CiberShield</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html" class="btn-nav active">Contactar</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Inicio</a><a href="servicios.html">Servicios</a>
+    <a href="tarifas.html">Tarifas</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contactar</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-label">Hablemos</div>
+  <h1>Estamos aquí para <span class="highlight">ayudarte</span></h1>
+  <p>Primera consulta gratuita y sin compromiso. Cuéntanos tu situación y te orientamos sin ningún tipo de presión.</p>
+</div>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- LEFT: INFO -->
+      <div class="contact-info">
+        <h2>Formas de contactarnos</h2>
+        <p>Puedes escribirnos por el formulario o contactar directamente por cualquiera de estos canales. Respondemos siempre en menos de 24 horas en días laborables.</p>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">📧</div>
+          <div class="contact-method-text">
+            <strong>Email general</strong>
+            <span><a href="mailto:info@cibershield.es">info@cibershield.es</a></span>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">🚨</div>
+          <div class="contact-method-text">
+            <strong>Incidentes urgentes</strong>
+            <span><a href="mailto:urgente@cibershield.es">urgente@cibershield.es</a> · Respondemos en &lt;4h</span>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">📞</div>
+          <div class="contact-method-text">
+            <strong>Teléfono</strong>
+            <span><a href="tel:+34900123456">+34 900 123 456</a> · Lun–Vie 9:00–18:00</span>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">💬</div>
+          <div class="contact-method-text">
+            <strong>LinkedIn</strong>
+            <span><a href="#">linkedin.com/company/cibershield</a></span>
+          </div>
+        </div>
+
+        <div class="response-badge">
+          En línea · Respondemos normalmente en menos de 24h
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="contact-form-wrap">
+        <div id="formContent">
+          <div class="form-title">Escríbenos</div>
+          <div class="form-subtitle">Rellena el formulario y te contactamos en menos de 24 horas.</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre *</label>
+              <input type="text" placeholder="Tu nombre" id="fname"/>
+            </div>
+            <div class="form-group">
+              <label>Apellidos *</label>
+              <input type="text" placeholder="Tus apellidos" id="lname"/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" placeholder="tu@empresa.com" id="email"/>
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" placeholder="+34 600 000 000" id="phone"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nombre de la empresa</label>
+            <input type="text" placeholder="Nombre de tu empresa o 'Autónomo'" id="company"/>
+          </div>
+
+          <div class="form-group">
+            <label>¿Qué necesitas? *</label>
+            <select id="service">
+              <option value="">Selecciona una opción…</option>
+              <option>Auditoría de seguridad</option>
+              <option>Plan de protección mensual</option>
+              <option>Respuesta urgente a incidente</option>
+              <option>Formación para el equipo</option>
+              <option>Cumplimiento RGPD</option>
+              <option>Consultoría general</option>
+              <option>No lo sé todavía, necesito orientación</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Cuéntanos más *</label>
+            <textarea placeholder="Describe brevemente tu situación, el tamaño de tu empresa, qué problemas o dudas tienes… Cuanto más nos cuentes, mejor podremos ayudarte." id="message"></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="privacy"/>
+            <label for="privacy">He leído y acepto la <a href="#">política de privacidad</a>. Consiento el tratamiento de mis datos para contactarme con información sobre los servicios de CiberShield.</label>
+          </div>
+
+          <button class="form-btn" onclick="submitForm()">Enviar mensaje →</button>
+          <p class="form-note">🔒 Tus datos están seguros. No los compartimos con terceros.</p>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✅</div>
+          <h3>¡Mensaje recibido!</h3>
+          <p>Gracias por contactarnos. Te responderemos en menos de 24 horas en días laborables.</p>
+          <br>
+          <p style="font-size:0.85rem; color:var(--text-dim);">¿Tienes un incidente urgente? Llámanos al <a href="tel:+34900123456" style="color:var(--accent)">+34 900 123 456</a></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXTRA -->
+<section class="contact-extra">
+  <div class="container">
+    <div class="extra-grid">
+      <div class="extra-card">
+        <span class="extra-icon">🆓</span>
+        <h3>Primera consulta gratuita</h3>
+        <p>Evaluamos tu situación y te recomendamos la mejor solución sin coste ni compromiso.</p>
+      </div>
+      <div class="extra-card">
+        <span class="extra-icon">⏱️</span>
+        <h3>Respuesta en 24 horas</h3>
+        <p>Respondemos todos los mensajes en menos de 24 horas en días laborables. Para urgencias, en menos de 4 horas.</p>
+      </div>
+      <div class="extra-card">
+        <span class="extra-icon">🗺️</span>
+        <h3>Atención en toda España</h3>
+        <p>Operamos 100% en remoto y podemos atender a empresas de cualquier punto de España y Latinoamérica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">⬡</span> CiberShield</div>
+        <p>Consultoría de ciberseguridad para pequeñas empresas, PYMEs y autónomos.</p>
+        <div class="social-links"><a href="#">in</a><a href="#">tw</a><a href="#">gh</a></div>
+      </div>
+      <div class="footer-col"><h4>Servicios</h4><ul><li><a href="servicios.html">Auditoría</a></li><li><a href="servicios.html">Protección continua</a></li><li><a href="servicios.html">Incidentes</a></li><li><a href="servicios.html">Formación</a></li></ul></div>
+      <div class="footer-col"><h4>Empresa</h4><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="tarifas.html">Precios</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer-col"><h4>Contacto</h4><ul><li>📧 info@cibershield.es</li><li>📞 +34 900 123 456</li><li>📍 España</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 CiberShield.</span><span>Política de privacidad · Aviso legal</span></div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+function submitForm() {
+  const email = document.getElementById('email').value;
+  const fname = document.getElementById('fname').value;
+  const message = document.getElementById('message').value;
+  const privacy = document.getElementById('privacy').checked;
+  const service = document.getElementById('service').value;
+
+  if (!fname || !email || !message || !service) {
+    alert('Por favor rellena los campos obligatorios (*)');
+    return;
+  }
+  if (!privacy) {
+    alert('Debes aceptar la política de privacidad para continuar.');
+    return;
+  }
+  document.getElementById('formContent').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+</script>
+</body>
+</html>

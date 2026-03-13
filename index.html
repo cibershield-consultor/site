@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CiberShield | Consultoría de Ciberseguridad</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⬡</span> CiberShield
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html" class="btn-nav">Contactar</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="tarifas.html">Tarifas</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contactar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="badge-pill">🛡️ Ciberseguridad para PYMEs y autónomos</div>
+    <h1>Protege tu empresa<br/><span class="highlight">sin pagar de más</span></h1>
+    <p class="hero-sub">Servicios de ciberseguridad profesionales adaptados a pequeñas empresas, PYMEs y autónomos. Defensa real, precios justos, resultados tangibles.</p>
+    <div class="hero-ctas">
+      <a href="tarifas.html" class="btn-primary">Ver planes y precios</a>
+      <a href="contacto.html" class="btn-ghost">Consulta gratuita →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>2026</span><small>Recién fundados</small></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span>2 años</span><small>Experiencia en ciberseguridad</small></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span>24h</span><small>Respuesta ante incidentes</small></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="shield-wrap">
+      <div class="shield-outer">
+        <div class="shield-mid">
+          <div class="shield-inner">
+            <span class="shield-icon">🛡️</span>
+          </div>
+        </div>
+      </div>
+      <div class="ping ping1"></div>
+      <div class="ping ping2"></div>
+      <div class="ping ping3"></div>
+      <div class="float-card fc1">✓ Cifrado SSL</div>
+      <div class="float-card fc2">🔒 Firewall activo</div>
+      <div class="float-card fc3">⚡ Monitoreo 24/7</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="container">
+    <div class="section-label">¿Por qué CiberShield?</div>
+    <h2>Ciberseguridad que <em>realmente</em> se adapta a ti</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Precios asequibles</h3>
+        <p>Sin tarifas de grandes consultoras. Servicios de calidad profesional al alcance de pequeñas empresas y autónomos.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h3>Soluciones a medida</h3>
+        <p>Cada empresa tiene necesidades únicas. Analizamos tu situación y diseñamos una estrategia de seguridad personalizada.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Respuesta rápida</h3>
+        <p>En caso de incidente, actuamos en menos de 24 horas. Minimizamos el impacto y restauramos tu operativa lo antes posible.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📚</div>
+        <h3>Formación incluida</h3>
+        <p>Educamos a tu equipo en buenas prácticas de seguridad. El eslabón humano es clave en la defensa digital.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔍</div>
+        <h3>Auditoría transparente</h3>
+        <p>Informes claros y comprensibles. Sabrás exactamente qué riesgos tienes y qué hemos hecho para mitigarlos.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📋</div>
+        <h3>Cumplimiento normativo</h3>
+        <p>Te ayudamos a cumplir con el RGPD y otras normativas de protección de datos vigentes en España y Europa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview">
+  <div class="container">
+    <div class="section-label">Lo que ofrecemos</div>
+    <h2>Servicios diseñados para <span class="highlight">tu tamaño</span></h2>
+    <div class="srv-grid">
+      <div class="srv-card">
+        <div class="srv-num">01</div>
+        <h3>Auditoría de Seguridad</h3>
+        <p>Analizamos tus sistemas, redes e infraestructura para detectar vulnerabilidades antes que los ciberdelincuentes.</p>
+        <a href="servicios.html">Ver detalle →</a>
+      </div>
+      <div class="srv-card featured">
+        <div class="srv-badge">Más popular</div>
+        <div class="srv-num">02</div>
+        <h3>Protección Continua</h3>
+        <p>Monitoreo activo y gestión de amenazas mensual. Tu empresa vigilada sin necesitar un equipo interno de IT.</p>
+        <a href="servicios.html">Ver detalle →</a>
+      </div>
+      <div class="srv-card">
+        <div class="srv-num">03</div>
+        <h3>Respuesta a Incidentes</h3>
+        <p>Asistencia técnica urgente cuando sufres un ataque, ransomware, robo de datos o brecha de seguridad.</p>
+        <a href="servicios.html">Ver detalle →</a>
+      </div>
+      <div class="srv-card">
+        <div class="srv-num">04</div>
+        <h3>Formación y Concienciación</h3>
+        <p>Talleres y guías prácticas para que tu equipo reconozca phishing, gestione contraseñas y navegue de forma segura.</p>
+        <a href="servicios.html">Ver detalle →</a>
+      </div>
+    </div>
+    <div class="center-cta">
+      <a href="servicios.html" class="btn-primary">Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- THREAT BANNER -->
+<section class="threat-banner">
+  <div class="container">
+    <div class="threat-inner">
+      <div class="threat-text">
+        <div class="section-label light">¿Sabías que...?</div>
+        <h2>El 60% de las PYMEs que sufren un ciberataque <span>cierran en 6 meses</span></h2>
+        <p>Los ciberdelincuentes atacan especialmente a las pequeñas empresas, que suelen tener defensas débiles. No esperes a ser víctima.</p>
+        <a href="contacto.html" class="btn-primary">Evalúa tu nivel de riesgo gratis</a>
+      </div>
+      <div class="threat-stats">
+        <div class="t-stat">
+          <strong>43%</strong>
+          <span>de los ataques van dirigidos a pequeñas empresas</span>
+        </div>
+        <div class="t-stat">
+          <strong>4.200€</strong>
+          <span>coste medio de un incidente de seguridad en una PYME española</span>
+        </div>
+        <div class="t-stat">
+          <strong>95%</strong>
+          <span>de las brechas de datos se deben a error humano</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY START -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label">El momento de empezar</div>
+    <h2>¿Por qué ahora es el mejor momento para protegerte?</h2>
+    <div class="test-grid">
+      <div class="test-card" style="text-align:center;">
+        <div style="font-size:2.5rem; margin-bottom:16px;">🚀</div>
+        <h3 style="margin-bottom:10px; font-size:1.1rem;">Consultoría recién fundada</h3>
+        <p>CiberShield nació en 2026 con una misión clara: ofrecer ciberseguridad profesional a precios justos. Al ser una consultoría nueva, cada cliente recibe atención directa y personalizada, sin burocracia.</p>
+      </div>
+      <div class="test-card" style="text-align:center;">
+        <div style="font-size:2.5rem; margin-bottom:16px;">🤝</div>
+        <h3 style="margin-bottom:10px; font-size:1.1rem;">Trato directo con el especialista</h3>
+        <p>No hay intermediarios. Hablas directamente con Biel, el fundador y consultor. Eso significa respuestas rápidas, honestidad total y un servicio adaptado de verdad a tu situación.</p>
+      </div>
+      <div class="test-card" style="text-align:center;">
+        <div style="font-size:2.5rem; margin-bottom:16px;">💬</div>
+        <h3 style="margin-bottom:10px; font-size:1.1rem;">Primera consulta gratuita</h3>
+        <p>Empieza sin compromiso. Cuéntanos tu situación y te damos una valoración honesta de tus riesgos y lo que realmente necesitas. Sin presión, sin venta agresiva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-box">
+      <h2>¿Listo para proteger tu empresa?</h2>
+      <p>Primera consulta gratuita. Sin compromiso. Evaluamos tu situación y te recomendamos el plan más adecuado.</p>
+      <div class="cta-actions">
+        <a href="contacto.html" class="btn-primary">Solicitar consulta gratuita</a>
+        <a href="tarifas.html" class="btn-ghost-dark">Ver precios →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">⬡</span> CiberShield</div>
+        <p>Consultoría de ciberseguridad para pequeñas empresas, PYMEs y autónomos. Protección profesional a precio justo.</p>
+        <div class="social-links">
+          <a href="#">in</a>
+          <a href="#">tw</a>
+          <a href="#">gh</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="servicios.html">Auditoría de seguridad</a></li>
+          <li><a href="servicios.html">Protección continua</a></li>
+          <li><a href="servicios.html">Respuesta a incidentes</a></li>
+          <li><a href="servicios.html">Formación</a></li>
+          <li><a href="servicios.html">Cumplimiento RGPD</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="nosotros.html">Sobre nosotros</a></li>
+          <li><a href="tarifas.html">Precios</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="aac3c4ccc5eac9c3c8cfd8d9c2c3cfc6ce84cfd9">[email&#160;protected]</a></li>
+          <li>📞 +34 900 123 456</li>
+          <li>📍 España</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CiberShield. Todos los derechos reservados.</span>
+      <span>Política de privacidad · Aviso legal</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function toggleMenu()

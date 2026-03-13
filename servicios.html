@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Servicios | CiberShield</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    .srv-detail-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      margin-top: 80px;
+    }
+    .srv-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .srv-detail:nth-child(even) .srv-detail-text { order: 2; }
+    .srv-detail:nth-child(even) .srv-detail-visual { order: 1; }
+    .srv-detail-text .section-label { margin-bottom: 10px; }
+    .srv-detail-text h2 { margin-bottom: 16px; }
+    .srv-detail-text p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .srv-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .srv-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .srv-feature::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .srv-detail-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 300px;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .srv-detail-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, var(--accent-glow), transparent 70%);
+      opacity: 0.6;
+    }
+    .srv-big-icon {
+      font-size: 5rem;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 20px rgba(0,200,255,0.4));
+    }
+    .srv-detail-visual h3 { position: relative; z-index: 1; }
+    .srv-detail-visual p { color: var(--text-muted); font-size: 0.85rem; position: relative; z-index: 1; margin-top: 8px; }
+    .divider { height: 1px; background: var(--border); }
+    .process-section { padding: 100px 0; background: var(--bg2); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1.5px solid rgba(0,200,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin: 0 auto 20px;
+      box-shadow: 0 0 20px rgba(0,200,255,0.15);
+    }
+    .step h3 { font-size: 1rem; margin-bottom: 8px; }
+    .step p { font-size: 0.85rem; color: var(--text-muted); }
+
+    @media (max-width: 768px) {
+      .srv-detail { grid-template-columns: 1fr; gap: 32px; }
+      .srv-detail:nth-child(even) .srv-detail-text { order: 0; }
+      .srv-detail:nth-child(even) .srv-detail-visual { order: 0; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">⬡</span> CiberShield</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html" class="active">Servicios</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html" class="btn-nav">Contactar</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="tarifas.html">Tarifas</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contactar</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="section-label">Lo que ofrecemos</div>
+  <h1>Servicios de ciberseguridad para <span class="highlight">empresas reales</span></h1>
+  <p>Protección profesional adaptada al tamaño y presupuesto de pequeñas empresas, PYMEs y autónomos.</p>
+</div>
+
+<section style="padding: 80px 0;">
+  <div class="container">
+    <div class="srv-detail-grid">
+
+      <!-- Auditoría -->
+      <div class="srv-detail">
+        <div class="srv-detail-text">
+          <div class="section-label">01</div>
+          <h2>Auditoría de Seguridad</h2>
+          <p>Realizamos un análisis exhaustivo de tu infraestructura digital para detectar vulnerabilidades, brechas de seguridad y riesgos antes de que los ciberdelincuentes los exploten. Recibirás un informe detallado y comprensible con prioridades de acción.</p>
+          <div class="srv-features">
+            <div class="srv-feature">Análisis de red, servidores y dispositivos</div>
+            <div class="srv-feature">Revisión de contraseñas y accesos</div>
+            <div class="srv-feature">Identificación de software desactualizado</div>
+            <div class="srv-feature">Test de phishing simulado en tu equipo</div>
+            <div class="srv-feature">Informe ejecutivo + plan de acción priorizado</div>
+            <div class="srv-feature">Revisión de copias de seguridad</div>
+          </div>
+          <a href="tarifas.html" class="btn-primary">Ver precios de auditoría</a>
+        </div>
+        <div class="srv-detail-visual">
+          <div class="srv-big-icon">🔍</div>
+          <h3>Auditoría Completa</h3>
+          <p>Entregamos resultados en 5-7 días laborables con informe ejecutivo y técnico</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Protección Continua -->
+      <div class="srv-detail">
+        <div class="srv-detail-visual">
+          <div class="srv-big-icon">🛡️</div>
+          <h3>Monitoreo 24/7</h3>
+          <p>Vigilancia continua de tu infraestructura con alertas en tiempo real</p>
+        </div>
+        <div class="srv-detail-text">
+          <div class="section-label">02</div>
+          <h2>Protección Continua</h2>
+          <p>Nuestro servicio de protección mensual mantiene tu empresa vigilada sin que necesites un equipo IT propio. Monitoreamos, alertamos y actuamos ante cualquier amenaza de forma proactiva.</p>
+          <div class="srv-features">
+            <div class="srv-feature">Monitoreo continuo de red y sistemas</div>
+            <div class="srv-feature">Alertas en tiempo real ante amenazas</div>
+            <div class="srv-feature">Gestión y actualización de parches de seguridad</div>
+            <div class="srv-feature">Informe mensual de estado de seguridad</div>
+            <div class="srv-feature">Soporte técnico prioritario por email y teléfono</div>
+            <div class="srv-feature">Revisión trimestral de política de seguridad</div>
+          </div>
+          <a href="tarifas.html" class="btn-primary">Ver planes mensuales</a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Respuesta a Incidentes -->
+      <div class="srv-detail">
+        <div class="srv-detail-text">
+          <div class="section-label">03</div>
+          <h2>Respuesta a Incidentes</h2>
+          <p>Cuando el peor escenario ocurre, cada minuto cuenta. Nuestro equipo responde en menos de 24 horas para contener el daño, recuperar tus datos y restaurar tus operaciones lo antes posible.</p>
+          <div class="srv-features">
+            <div class="srv-feature">Respuesta inicial en menos de 24 horas</div>
+            <div class="srv-feature">Contención y eliminación de ransomware</div>
+            <div class="srv-feature">Recuperación de datos y sistemas</div>
+            <div class="srv-feature">Análisis forense del incidente</div>
+            <div class="srv-feature">Comunicación con organismos reguladores si aplica</div>
+            <div class="srv-feature">Plan de mejora post-incidente</div>
+          </div>
+          <a href="contacto.html" class="btn-primary">Contactar urgente</a>
+        </div>
+        <div class="srv-detail-visual">
+          <div class="srv-big-icon">⚡</div>
+          <h3>Respuesta Urgente</h3>
+          <p>Disponibles 365 días al año para incidentes críticos</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Formación -->
+      <div class="srv-detail">
+        <div class="srv-detail-visual">
+          <div class="srv-big-icon">📚</div>
+          <h3>Formación Práctica</h3>
+          <p>Talleres online y presenciales adaptados a equipos sin conocimientos técnicos</p>
+        </div>
+        <div class="srv-detail-text">
+          <div class="section-label">04</div>
+          <h2>Formación y Concienciación</h2>
+          <p>El 95% de los incidentes de seguridad tienen causa humana. Formamos a tu equipo para que reconozca amenazas, adopte buenos hábitos digitales y actúe como primera línea de defensa de tu empresa.</p>
+          <div class="srv-features">
+            <div class="srv-feature">Taller de reconocimiento de phishing y fraudes</div>
+            <div class="srv-feature">Gestión segura de contraseñas</div>
+            <div class="srv-feature">Uso seguro del correo electrónico</div>
+            <div class="srv-feature">Política de dispositivos personales (BYOD)</div>
+            <div class="srv-feature">Protección del teletrabajo y VPN</div>
+            <div class="srv-feature">Material y guías descargables para tu equipo</div>
+          </div>
+          <a href="tarifas.html" class="btn-primary">Ver precios de formación</a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- RGPD -->
+      <div class="srv-detail">
+        <div class="srv-detail-text">
+          <div class="section-label">05</div>
+          <h2>Cumplimiento RGPD</h2>
+          <p>Te ayudamos a cumplir con el Reglamento General de Protección de Datos y la normativa española de protección de datos. Evita multas y protege la privacidad de tus clientes con nuestra asesoría especializada.</p>
+          <div class="srv-features">
+            <div class="srv-feature">Diagnóstico de cumplimiento RGPD</div>
+            <div class="srv-feature">Elaboración del Registro de Actividades de Tratamiento</div>
+            <div class="srv-feature">Cláusulas de privacidad para web y contratos</div>
+            <div class="srv-feature">Política de privacidad y aviso legal</div>
+            <div class="srv-feature">Protocolo de gestión de brechas de datos</div>
+            <div class="srv-feature">Formación básica en protección de datos</div>
+          </div>
+          <a href="contacto.html" class="btn-primary">Solicitar asesoría RGPD</a>
+        </div>
+        <div class="srv-detail-visual">
+          <div class="srv-big-icon">📋</div>
+          <h3>Cumplimiento Legal</h3>
+          <p>Adaptados a la normativa española y europea vigente</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-label">Cómo trabajamos</div>
+    <h2>Nuestro proceso de trabajo</h2>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Diagnóstico inicial</h3>
+        <p>Reunión gratuita para entender tu empresa, tus sistemas y tus necesidades específicas.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Propuesta a medida</h3>
+        <p>Diseñamos un plan de servicios adaptado a tu tamaño y presupuesto real.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Implementación</h3>
+        <p>Ejecutamos las medidas de seguridad con el mínimo impacto en tu operativa diaria.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Seguimiento continuo</h3>
+        <p>Informes periódicos, mejoras continuas y soporte cuando lo necesites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-box">
+      <h2>¿No sabes qué servicio necesitas?</h2>
+      <p>Cuéntanos tu situación y te recomendamos la solución más adecuada. Primera consulta sin coste.</p>
+      <div class="cta-actions">
+        <a href="contacto.html" class="btn-primary">Hablar con un experto</a>
+        <a href="tarifas.html" class="btn-ghost-dark">Ver tarifas →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">⬡</span> CiberShield</div>
+        <p>Consultoría de ciberseguridad para pequeñas empresas, PYMEs y autónomos.</p>
+        <div class="social-links"><a href="#">in</a><a href="#">tw</a><a href="#">gh</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Auditoría</a></li><li><a href="#">Protección continua</a></li>
+          <li><a href="#">Incidentes</a></li><li><a href="#">Formación</a></li><li><a href="#">RGPD</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="tarifas.html">Precios</a></li><li><a href="contacto.html">Contacto</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul><li>📧 info@cibershield.es</li><li>📞 +34 900 123 456</li><li>📍 España</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CiberShield.</span><span>Política de privacidad · Aviso legal</span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+</script>
+</body>
+</html>
